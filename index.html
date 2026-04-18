@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mascota - Hua Le Chile</title>
+    <style>
+        body { font-family: -apple-system, sans-serif; background: #f4f7f6; display: flex; justify-content: center; padding: 20px; }
+        .card { background: white; width: 100%; max-width: 380px; border-radius: 24px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); overflow: hidden; }
+        .header { background: #3483fa; color: white; padding: 40px 20px; text-align: center; }
+        .icon { font-size: 50px; margin-bottom: 10px; }
+        .name-tag { font-size: 28px; font-weight: bold; }
+        .content { padding: 25px; }
+        .field { margin-bottom: 20px; }
+        .label { font-size: 12px; color: #777; text-transform: uppercase; letter-spacing: 1px; }
+        .value { font-size: 18px; color: #333; margin-top: 5px; font-weight: 500; }
+        .btn-call { display: block; background: #00a650; color: white; text-align: center; padding: 16px; border-radius: 12px; text-decoration: none; font-weight: bold; margin-top: 25px; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <div class="icon">🐾</div>
+            <div class="name-tag" id="petName">Mascota</div>
+        </div>
+        <div class="content">
+            <div class="field">
+                <div class="label">Nombre (名字)</div>
+                <div class="value" id="dispName">-</div>
+            </div>
+            <div class="field">
+                <div class="label">Contacto (联系电话)</div>
+                <div class="value" id="dispTel">-</div>
+            </div>
+            <div class="field">
+                <div class="label">Nota (备注)</div>
+                <div class="value">¡Ayúdame a volver a casa! Por favor contacta a mi dueño.</div>
+            </div>
+            <a id="callBtn" href="#" class="btn-call">Llamar al Dueño</a>
+        </div>
+    </div>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const n = params.get('n') || 'Mascota';
+        const t = params.get('t') || '';
+        document.getElementById('petName').innerText = n;
+        document.getElementById('dispName').innerText = n;
+        document.getElementById('dispTel').innerText = t;
+        if(t) { document.getElementById('callBtn').href = "tel:" + t; } 
+        else { document.getElementById('callBtn').style.display = 'none'; }
+    </script>
+</body>
+</html>
